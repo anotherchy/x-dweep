@@ -1,0 +1,27 @@
+# recomp_lift manifest for Dweep.exe (Dweep Gold, 2002-09-26 build).
+# Each entry says why.
+
+# MSVC 6 CRT _JumpToContinuation (0x4255D0): after a C++ catch block it
+# restores esp/ebp of the frame that caught and jumps to the code after
+# the try block. A non-local exit, so the lifter throws GuestResume here.
+resume 004255FB
+
+# Switches whose Ghidra jump table lacks targets (tools/find_jumptables.py: the
+# bound is the cmp before the ja). Found at 0040C091 when a level started:
+# "branch at 0040C091 to 0040C0A3 outside lifted code".
+jumptable 00401A20 00401ADC 6
+jumptable 004027A3 0040285C 9
+jumptable 00408F77 004091BC 5
+jumptable 0040B716 0040BA3C 10
+jumptable 0040BF13 0040C118 8
+jumptable 0040BF8F 0040C138 8
+jumptable 0040C091 0040C178 8
+jumptable 00416DA2 00416E90 12
+jumptable 0041C33D 0041C450 8
+jumptable 0042085D 00420F24 32
+jumptable 00421879 00421B1C 8
+jumptable 004235DB 00423A18 7
+jumptable 00423708 00423A34 10
+jumptable 00431531 0043180B 49
+jumptable 00433E91 00434051 25
+jumptable 00433F0A 004340B5 9

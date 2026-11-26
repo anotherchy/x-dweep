@@ -1,0 +1,12 @@
+/build/
+/game/
+/.venv/
+__pycache__/
+.DS_Store
+# Game archives and files never go in the repository.
+*.zip
+*.exe
+*.dll
+*.DAT
+*.DWP
+*.DWM
