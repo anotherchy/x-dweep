@@ -6,9 +6,13 @@ Dweep Gold, a 1999 Windows puzzle game, rebuilt as a native Apple Silicon progra
 
 It is built on [x86recomp](https://github.com/JTM-rootstorm/x86recomp), as [MacNativeGames](https://github.com/ly05010419/MacNativeGames) uses it for Red Alert 2. [docs/porting-notes.md](docs/porting-notes.md) describes what this game needed beyond that.
 
+![Level 1 running natively on an Apple Silicon Mac](docs/dweep1.jpg)
+
+![Level 1 on an iPhone](docs/dweep-ios.jpg)
+
 ## Legal
 
-You need your own copy of Dweep Gold. This repository contains no game files: no program, graphics, sounds, music or levels. It holds the build tools, the patches to the runtime, and what the recompiler needs to know about `Dweep.exe`: function and jump table addresses (`config/symbols`, exported with Ghidra) and fixes (`config/dweep.manifest`). Everything else is made on your machine from your own files.
+You need your own copy of Dweep Gold. This repository contains no game files: no program, graphics, sounds, music or levels. The only game images are the screenshots above. It holds the build tools, the patches to the runtime, and what the recompiler needs to know about `Dweep.exe`: function and jump table addresses (`config/symbols`, exported with Ghidra) and fixes (`config/dweep.manifest`). Everything else is made on your machine from your own files.
 
 The app you build contains the game, so it is for your own use only. Do not share it. The iOS build also contains macOS's General MIDI sound bank (`gs_instruments.dls`), which belongs to Apple. That is another reason not to share it.
 
@@ -16,7 +20,7 @@ This is an independent project. It is not affiliated with Dexterity Software. Dw
 
 ## Status
 
-On a Mac it runs from the splash screen through the menus into the levels, with text. Sound effects and music are implemented; so far they have been checked through their API calls and an offline render, not by ear. The iOS build compiles into an IPA and gets through start-up in the iOS Simulator; it has not been run on a device yet. Nobody has played the whole game through, and the level editor, saving and custom levels are untested.
+On a Mac and on an iPhone it runs from the splash screen through the menus into the levels, with text, sound effects and music. Nobody has played the whole game through, and the level editor, saving and custom levels are untested.
 
 ## Requirements
 

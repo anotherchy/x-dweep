@@ -6,9 +6,13 @@
 
 底层是 [x86recomp](https://github.com/JTM-rootstorm/x86recomp)，用法和 [MacNativeGames](https://github.com/ly05010419/MacNativeGames) 移植红警 2 时一样。这个游戏额外需要的工作写在 [docs/porting-notes.md](docs/porting-notes.md)（英文）。
 
+![第一关在 Apple 芯片的 Mac 上原生运行](docs/dweep1.jpg)
+
+![第一关在 iPhone 上运行](docs/dweep-ios.jpg)
+
 ## 法律
 
-你需要自己的 Dweep Gold。仓库里没有任何游戏文件：没有程序、图像、声音、音乐或关卡。仓库里只有构建工具、对运行时的修改，以及重编译器需要的 `Dweep.exe` 信息：函数和跳转表的地址（`config/symbols`，用 Ghidra 导出）和修正（`config/dweep.manifest`）。其余的一切都在你自己的电脑上用你自己的文件生成。
+你需要自己的 Dweep Gold。仓库里没有任何游戏文件：没有程序、图像、声音、音乐或关卡。唯一的游戏画面就是上面两张截图。仓库里只有构建工具、对运行时的修改，以及重编译器需要的 `Dweep.exe` 信息：函数和跳转表的地址（`config/symbols`，用 Ghidra 导出）和修正（`config/dweep.manifest`）。其余的一切都在你自己的电脑上用你自己的文件生成。
 
 构建出的 App 里包含游戏本身，只能自己用，不要分享。iOS 版还包含 macOS 的 General MIDI 音色库 `gs_instruments.dls`，这个文件属于 Apple，这也是不能分享的原因之一。
 
@@ -16,7 +20,7 @@
 
 ## 现状
 
-Mac 上可以从启动画面经过菜单进入关卡，文字显示正常。音效和音乐已经实现，但目前只确认了接口调用成功和离线渲染有声音，还没有实际听过。iOS 版能编译成 IPA，在 iOS Simulator 上能走完启动流程，还没有在真机上跑过。还没有人完整通关，关卡编辑器、存档和自定义关卡都没测过。
+Mac 和 iPhone 上都可以从启动画面经过菜单进入关卡，文字、音效和音乐都正常。还没有人完整通关，关卡编辑器、存档和自定义关卡都没测过。
 
 ## 需要
 

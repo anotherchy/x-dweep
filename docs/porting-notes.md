@@ -38,7 +38,7 @@ The music is Standard MIDI Files with a `.DWM` extension, played with `mciSendSt
 
 The game passes paths with spaces unquoted ("C:\Program Files\Dweep Gold\..."), so the parser takes the element name up to the first keyword. The menu asks for `menu.DWM`, which is not in the game's files. Its MCI error in the log is expected.
 
-macOS plays MIDI on its built-in GS sound bank. iOS has none, and MusicPlayer's default iOS synthesizer sounds plain. The iOS build copies the Mac's `gs_instruments.dls` into the app, and the runtime plays through an AUMIDISynth loaded with it. Rendered offline on a Mac with the same bank, that path produces audio; it has not been heard on a device yet.
+macOS plays MIDI on its built-in GS sound bank. iOS has none, and MusicPlayer's default iOS synthesizer sounds plain. The iOS build copies the Mac's `gs_instruments.dls` into the app, and the runtime plays through an AUMIDISynth loaded with it. Music and sound effects play correctly on both the Mac and the iPhone.
 
 ## The game only runs while active
 
@@ -46,4 +46,4 @@ The game pauses until it gets `WM_ACTIVATEAPP`, as many games of its time do. St
 
 ## iOS
 
-The iOS build uses the same translated code, with the runtime linked statically (`RECOMP_STATIC`). The game files are copied into the app, and writes go to Documents. Touch drives the mouse with the runtime's pointer gestures. In the iOS Simulator the game gets through MFC start-up, file and registry access and DirectDraw set-up. It stops at the graphics device, because the Simulator's Metal does not meet SDL_GPU's requirements. A device build has not been tried yet.
+The iOS build uses the same translated code, with the runtime linked statically (`RECOMP_STATIC`). The game files are copied into the app, and writes go to Documents. Touch drives the mouse with the runtime's pointer gestures. On an iPhone the game runs into the levels. In the iOS Simulator it gets through MFC start-up, file and registry access and DirectDraw set-up, then stops at the graphics device, because the Simulator's Metal does not meet SDL_GPU's requirements.
